@@ -1,0 +1,6 @@
+{
+  "Interprocess.PatientManagement.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\interprocess\\Interprocess.PatientManagement\\src\\Interprocess.PatientManagement.Api",
+  "Interprocess.PatientManagement.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\interprocess\\Interprocess.PatientManagement\\src\\Interprocess.PatientManagement.Application",
+  "Interprocess.PatientManagement.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\interprocess\\Interprocess.PatientManagement\\src\\Interprocess.PatientManagement.Domain",
+  "Interprocess.PatientManagement.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\interprocess\\Interprocess.PatientManagement\\src\\Interprocess.PatientManagement.Infrastructure"
+}

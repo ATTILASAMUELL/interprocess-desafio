@@ -1,0 +1,29 @@
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text);
+  }
+
+  .required {
+    color: var(--color-error);
+    margin-left: 2px;
+  }
+
+  .error-msg {
+    font-size: 0.8125rem;
+    color: var(--color-error);
+  }
+
+  &.has-error :deep(input),
+  &.has-error :deep(select),
+  &.has-error :deep(textarea) {
+    border-color: var(--color-error);
+
+    &:focus { outline-color: var(--color-error); }
+  }
+}

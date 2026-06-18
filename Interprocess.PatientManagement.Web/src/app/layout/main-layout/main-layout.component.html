@@ -1,0 +1,12 @@
+<app-header (menuToggle)="toggleSidebar()" />
+<app-sidebar [open]="sidebarOpen()" (close)="closeSidebar()" />
+
+<main class="main-content">
+  <div class="content-inner">
+    <router-outlet />
+  </div>
+  <app-footer />
+</main>
+
+<app-confirm-dialog />
+<app-notification />

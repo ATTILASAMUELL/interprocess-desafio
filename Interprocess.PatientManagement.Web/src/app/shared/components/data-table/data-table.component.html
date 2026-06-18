@@ -1,0 +1,70 @@
+<div class="table-wrapper">
+  @if (loading()) {
+    <div class="table-loading">
+      <div class="spinner"></div>
+    </div>
+  } @else if (data().length === 0) {
+    <div class="table-empty">
+      <p>Nenhum registro encontrado.</p>
+    </div>
+  } @else {
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            @for (col of columns(); track col.key) {
+              <th [class]="col.class ?? ''">{{ col.label }}</th>
+            }
+            @if (actions().length > 0) {
+              <th class="actions-col">Ações</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of pagedData(); track $index) {
+            <tr>
+              @for (col of columns(); track col.key) {
+                <td [class]="col.class ?? ''">{{ getCellValue(row, col) }}</td>
+              }
+              @if (actions().length > 0) {
+                <td class="actions-cell">
+                  @for (action of actions(); track action.label) {
+                    @if (!action.visible || action.visible(row)) {
+                      <button
+                        class="action-btn"
+                        [class]="action.class ?? ''"
+                        (click)="action.handler(row)">
+                        {{ action.label }}
+                      </button>
+                    }
+                  }
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    @if (totalPages() > 1) {
+      <div class="pagination">
+        <span class="pagination-info">
+          Página {{ page() }} de {{ totalPages() }}
+          &nbsp;·&nbsp;
+          {{ data().length }} registros
+        </span>
+        <div class="pagination-controls">
+          <button (click)="goToPage(page() - 1)" [disabled]="page() === 1">‹</button>
+          @for (p of pages(); track p) {
+            @if (p === 1 || p === totalPages() || (p >= page() - 1 && p <= page() + 1)) {
+              <button
+                [class.active]="p === page()"
+                (click)="goToPage(p)">{{ p }}</button>
+            }
+          }
+          <button (click)="goToPage(page() + 1)" [disabled]="page() === totalPages()">›</button>
+        </div>
+      </div>
+    }
+  }
+</div>

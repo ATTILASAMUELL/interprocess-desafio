@@ -1,0 +1,31 @@
+<app-page-header
+  title="Pacientes"
+  subtitle="Gerenciamento de pacientes cadastrados"
+  actionLabel="Novo Paciente"
+  (action)="router.navigate(['/patients/new'])" />
+
+<div class="filters">
+  <input
+    type="text"
+    placeholder="Buscar por nome..."
+    [(ngModel)]="filterName"
+    (keyup.enter)="load()" />
+  <input
+    type="text"
+    placeholder="Buscar por CPF..."
+    [(ngModel)]="filterCpf"
+    (keyup.enter)="load()" />
+  <select [(ngModel)]="filterStatus" (change)="load()">
+    <option value="">Todos os status</option>
+    <option value="1">Ativo</option>
+    <option value="2">Inativo</option>
+  </select>
+  <button class="btn-search" (click)="load()">Buscar</button>
+  <button class="btn-clear" (click)="clearFilters()">Limpar</button>
+</div>
+
+<app-data-table
+  [columns]="columns"
+  [data]="patients()"
+  [actions]="actions"
+  [loading]="loading()" />

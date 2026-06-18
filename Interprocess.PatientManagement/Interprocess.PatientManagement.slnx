@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Interprocess.PatientManagement.Api/Interprocess.PatientManagement.Api.csproj" />
+    <Project Path="src/Interprocess.PatientManagement.Application/Interprocess.PatientManagement.Application.csproj" />
+    <Project Path="src/Interprocess.PatientManagement.Domain/Interprocess.PatientManagement.Domain.csproj" />
+    <Project Path="src/Interprocess.PatientManagement.Infrastructure/Interprocess.PatientManagement.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Interprocess.PatientManagement.IntegrationTests/Interprocess.PatientManagement.IntegrationTests.csproj" />
+    <Project Path="tests/Interprocess.PatientManagement.UnitTests/Interprocess.PatientManagement.UnitTests.csproj" />
+  </Folder>
+</Solution>

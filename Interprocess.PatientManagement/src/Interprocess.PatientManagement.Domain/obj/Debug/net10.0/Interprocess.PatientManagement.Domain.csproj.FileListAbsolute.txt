@@ -1,0 +1,11 @@
+C:\interprocess\Interprocess.PatientManagement\src\Interprocess.PatientManagement.Domain\bin\Debug\net10.0\Interprocess.PatientManagement.Domain.deps.json
+C:\interprocess\Interprocess.PatientManagement\src\Interprocess.PatientManagement.Domain\bin\Debug\net10.0\Interprocess.PatientManagement.Domain.dll
+C:\interprocess\Interprocess.PatientManagement\src\Interprocess.PatientManagement.Domain\bin\Debug\net10.0\Interprocess.PatientManagement.Domain.pdb
+C:\interprocess\Interprocess.PatientManagement\src\Interprocess.PatientManagement.Domain\obj\Debug\net10.0\Interprocess.PatientManagement.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\interprocess\Interprocess.PatientManagement\src\Interprocess.PatientManagement.Domain\obj\Debug\net10.0\Interprocess.PatientManagement.Domain.AssemblyInfoInputs.cache
+C:\interprocess\Interprocess.PatientManagement\src\Interprocess.PatientManagement.Domain\obj\Debug\net10.0\Interprocess.PatientManagement.Domain.AssemblyInfo.cs
+C:\interprocess\Interprocess.PatientManagement\src\Interprocess.PatientManagement.Domain\obj\Debug\net10.0\Interprocess.PatientManagement.Domain.csproj.CoreCompileInputs.cache
+C:\interprocess\Interprocess.PatientManagement\src\Interprocess.PatientManagement.Domain\obj\Debug\net10.0\Interprocess.PatientManagement.Domain.dll
+C:\interprocess\Interprocess.PatientManagement\src\Interprocess.PatientManagement.Domain\obj\Debug\net10.0\refint\Interprocess.PatientManagement.Domain.dll
+C:\interprocess\Interprocess.PatientManagement\src\Interprocess.PatientManagement.Domain\obj\Debug\net10.0\Interprocess.PatientManagement.Domain.pdb
+C:\interprocess\Interprocess.PatientManagement\src\Interprocess.PatientManagement.Domain\obj\Debug\net10.0\ref\Interprocess.PatientManagement.Domain.dll

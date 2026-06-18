@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json.schemastore.org/launchsettings.json",
+  "profiles": {
+    "http": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": true,
+      "launchUrl": "swagger",
+      "applicationUrl": "http://localhost:5000",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "Jwt__Secret": "c60373OqKwDeyOzL4rAVKD+wlR5uL7LafHK/2h3skpDVipkcjawagfs8dUbNZBjYFBZ7rL7BM82W7nTvBbdTFQ=="
+      }
+    },
+    "https": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": true,
+      "launchUrl": "swagger",
+      "applicationUrl": "https://localhost:5001;http://localhost:5000",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "Jwt__Secret": "c60373OqKwDeyOzL4rAVKD+wlR5uL7LafHK/2h3skpDVipkcjawagfs8dUbNZBjYFBZ7rL7BM82W7nTvBbdTFQ=="
+      }
+    }
+  }
+}

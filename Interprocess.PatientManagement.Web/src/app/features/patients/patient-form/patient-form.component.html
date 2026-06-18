@@ -1,0 +1,104 @@
+<app-page-header
+  [title]="isEdit() ? 'Editar Paciente' : 'Novo Paciente'"
+  [subtitle]="isEdit() ? 'Atualize os dados do paciente' : 'Preencha os dados para cadastrar um novo paciente'" />
+
+@if (loading()) {
+  <app-loading />
+} @else {
+  <div class="form-card">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+      <section class="form-section">
+        <h3>Dados Pessoais</h3>
+        <div class="form-grid">
+          <app-form-field label="Nome Completo" fieldId="fullName" [required]="true" [control]="form.get('fullName')" class="col-span-2">
+            <input id="fullName" type="text" formControlName="fullName" placeholder="Nome completo do paciente" />
+          </app-form-field>
+
+          <app-form-field label="CPF" fieldId="cpf" [required]="true" [control]="form.get('cpf')">
+            <input id="cpf" type="text" formControlName="cpf" cpfMask placeholder="000.000.000-00" maxlength="14" />
+          </app-form-field>
+
+          <app-form-field label="Data de Nascimento" fieldId="birthDate" [required]="true" [control]="form.get('birthDate')">
+            <input id="birthDate" type="date" formControlName="birthDate" />
+          </app-form-field>
+
+          <app-form-field label="Sexo" fieldId="gender" [required]="true" [control]="form.get('gender')">
+            <select id="gender" formControlName="gender">
+              <option [ngValue]="null" disabled>Selecione...</option>
+              <option [ngValue]="Gender.Male">Masculino</option>
+              <option [ngValue]="Gender.Female">Feminino</option>
+              <option [ngValue]="Gender.Other">Outro</option>
+            </select>
+          </app-form-field>
+
+          <app-form-field label="Status" fieldId="status" [required]="true" [control]="form.get('status')">
+            <select id="status" formControlName="status">
+              <option [ngValue]="StatusType.Active">Ativo</option>
+              <option [ngValue]="StatusType.Inactive">Inativo</option>
+            </select>
+          </app-form-field>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h3>Endereço</h3>
+        <div class="form-grid">
+          <app-form-field label="CEP" fieldId="zipCode" [control]="form.get('zipCode')">
+            <div class="cep-wrapper">
+              <input
+                id="zipCode"
+                type="text"
+                formControlName="zipCode"
+                placeholder="00000-000"
+                maxlength="9"
+                (input)="onZipCodeInput($event)"
+                (blur)="onZipCodeBlur()" />
+              @if (loadingCep()) {
+                <span class="cep-spinner"></span>
+              }
+            </div>
+          </app-form-field>
+
+          <app-form-field label="Cidade" fieldId="city" [control]="form.get('city')">
+            <div class="address-field-wrapper" [class.address-loading]="loadingCep()">
+              <input id="city" type="text" formControlName="city" placeholder="Preenchido automaticamente" [attr.readonly]="loadingCep() || null" />
+              @if (loadingCep()) { <span class="address-skeleton"></span> }
+            </div>
+          </app-form-field>
+
+          <app-form-field label="Bairro" fieldId="district" [control]="form.get('district')">
+            <div class="address-field-wrapper" [class.address-loading]="loadingCep()">
+              <input id="district" type="text" formControlName="district" placeholder="Preenchido automaticamente" [attr.readonly]="loadingCep() || null" />
+              @if (loadingCep()) { <span class="address-skeleton"></span> }
+            </div>
+          </app-form-field>
+
+          <app-form-field label="Logradouro" fieldId="street" [control]="form.get('street')" class="col-span-2">
+            <div class="address-field-wrapper" [class.address-loading]="loadingCep()">
+              <input id="street" type="text" formControlName="street" placeholder="Preenchido automaticamente" [attr.readonly]="loadingCep() || null" />
+              @if (loadingCep()) { <span class="address-skeleton"></span> }
+            </div>
+          </app-form-field>
+
+          <app-form-field label="Complemento" fieldId="complement" [control]="form.get('complement')">
+            <input id="complement" type="text" formControlName="complement" placeholder="Apt, Sala, etc." />
+          </app-form-field>
+        </div>
+      </section>
+
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" (click)="router.navigate(['/patients'])">Cancelar</button>
+        <button type="submit" class="btn-save" [disabled]="saving()">
+          @if (saving()) {
+            <span class="btn-spinner"></span>
+            Salvando...
+          } @else {
+            {{ isEdit() ? 'Atualizar' : 'Cadastrar' }}
+          }
+        </button>
+      </div>
+
+    </form>
+  </div>
+}

@@ -1,0 +1,64 @@
+<app-page-header
+  [title]="isEdit() ? 'Editar Atendimento' : 'Novo Atendimento'"
+  [subtitle]="isEdit() ? 'Atualize os dados do atendimento' : 'Registre um novo atendimento'" />
+
+@if (loading()) {
+  <app-loading />
+} @else {
+  <div class="form-card">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="form-body">
+
+        <app-form-field label="Paciente" fieldId="patientId" [required]="true" [control]="form.get('patientId')">
+          <div class="select-wrapper" [class.select-loading]="loadingPatients()">
+            <select id="patientId" formControlName="patientId" [disabled]="loadingPatients()">
+              @if (loadingPatients()) {
+                <option value="" disabled>Carregando pacientes...</option>
+              } @else {
+                <option value="" disabled>Selecione um paciente...</option>
+                @for (p of patients(); track p.id) {
+                  <option [value]="p.id">{{ p.fullName }}</option>
+                }
+              }
+            </select>
+            @if (loadingPatients()) {
+              <span class="select-spinner"></span>
+            }
+          </div>
+        </app-form-field>
+
+        <app-form-field label="Data do Atendimento" fieldId="attendanceDate" [required]="true" [control]="form.get('attendanceDate')">
+          <input id="attendanceDate" type="datetime-local" formControlName="attendanceDate" />
+        </app-form-field>
+
+        <app-form-field label="Status" fieldId="status" [required]="true" [control]="form.get('status')">
+          <select id="status" formControlName="status">
+            <option [ngValue]="StatusType.Active">Ativo</option>
+            <option [ngValue]="StatusType.Inactive">Inativo</option>
+          </select>
+        </app-form-field>
+
+        <app-form-field label="Descrição" fieldId="description" [required]="true" [control]="form.get('description')" class="full-width">
+          <textarea
+            id="description"
+            formControlName="description"
+            rows="6"
+            placeholder="Descreva o atendimento..."></textarea>
+        </app-form-field>
+
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" (click)="router.navigate(['/attendances'])">Cancelar</button>
+        <button type="submit" class="btn-save" [disabled]="saving()">
+          @if (saving()) {
+            <span class="btn-spinner"></span>
+            Salvando...
+          } @else {
+            {{ isEdit() ? 'Atualizar' : 'Registrar' }}
+          }
+        </button>
+      </div>
+    </form>
+  </div>
+}

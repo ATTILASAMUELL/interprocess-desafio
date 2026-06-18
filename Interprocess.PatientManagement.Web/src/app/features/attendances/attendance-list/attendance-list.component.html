@@ -1,0 +1,35 @@
+<app-page-header
+  title="Atendimentos"
+  subtitle="Registros de atendimentos por paciente"
+  actionLabel="Novo Atendimento"
+  (action)="router.navigate(['/attendances/new'])" />
+
+<div class="filters">
+  <select [(ngModel)]="filterPatientId" (change)="load()">
+    <option value="">Todos os pacientes</option>
+    @for (p of patients(); track p.id) {
+      <option [value]="p.id">{{ p.fullName }}</option>
+    }
+  </select>
+
+  <select [(ngModel)]="filterStatus" (change)="load()">
+    <option value="">Todos os status</option>
+    <option value="1">Ativo</option>
+    <option value="2">Inativo</option>
+  </select>
+
+  <div class="date-range">
+    <label>De</label>
+    <input type="date" [(ngModel)]="filterStartDate" (change)="load()" />
+    <label>Até</label>
+    <input type="date" [(ngModel)]="filterEndDate" (change)="load()" />
+  </div>
+
+  <button class="btn-clear" (click)="clearFilters()">Limpar filtros</button>
+</div>
+
+<app-data-table
+  [columns]="columns"
+  [data]="attendances()"
+  [actions]="actions"
+  [loading]="loading()" />
